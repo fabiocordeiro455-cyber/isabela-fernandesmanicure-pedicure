@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Manicure</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <script type="importmap">
+        {
+            "imports": {
+                "./store.js": "/store.js",
+                "./utils/utils.js": "/utils/utils.js",
+                "./calendar.js": "/calendar.js",
+                "./schedule.js": "/schedule.js",
+                "./navigation.js": "/navigation.js",
+                "./animation.js": "/animation.js",
+                "./modals/bookingModal.js": "/modals/bookingModal.js",
+                "./modals/clientModal.js": "/modals/clientModal.js",
+                "./modals/serviceModal.js": "/modals/serviceModal.js",
+                "./modals/packageModal.js": "/modals/packageModal.js",
+                "./modals/promotionModal.js": "/modals/promotionModal.js",
+                "./listView.js": "/listView.js",
+                "./utils/audioPlayer.js": "/utils/audioPlayer.js",
+                "./modals/logoModal.js": "/modals/logoModal.js",
+                "./modals/loginModal.js": "/modals/loginModal.js"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="background-animation">
+        <!-- Animated elements will be injected here by JS -->
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>Acesso Restrito</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="password-input">Senha:</label>
+                    <input type="password" id="password-input" required>
+                </div>
+                <p id="login-error-message" class="error-message"></p>
+                <button type="submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-content" class="hidden">
+        <header>
+            <button id="menu-toggle" class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="header-logo-container">
+                <img id="app-logo" class="app-logo" src="" alt="Logo do App" style="display: none;">
+                <h1 id="app-title">Isabela Fernandes Manicure e Pedicure</h1>
+            </div>
+        </header>
+
+        <nav id="side-menu" class="side-menu">
+            <button id="menu-close" class="menu-close">&times;</button>
+            <ul>
+                <li><a href="#" data-action="add-client"><i class="fas fa-user-plus"></i> Criar Cliente</a></li>
+                <li><a href="#" data-action="list-clients"><i class="fas fa-users"></i> Listar Clientes</a></li>
+                <li><a href="#" data-action="delete-client"><i class="fas fa-user-minus"></i> Excluir Cliente</a></li>
+                <li><a href="#" data-action="add-service"><i class="fas fa-magic"></i> Criar Serviço</a></li>
+                <li><a href="#" data-action="list-services"><i class="fas fa-list-alt"></i> Listar Serviços</a></li>
+                <li><a href="#" data-action="delete-service"><i class="fas fa-eraser"></i> Excluir Serviço</a></li>
+                <li><a href="#" data-action="add-package"><i class="fas fa-box-open"></i> Criar Pacote</a></li>
+                <li><a href="#" data-action="list-packages"><i class="fas fa-boxes"></i> Listar Pacotes</a></li>
+                <li><a href="#" data-action="add-promotion"><i class="fas fa-tags"></i> Criar Promoção</a></li>
+                <li><a href="#" data-action="list-promotions"><i class="fas fa-list-ul"></i> Listar Promoções</a></li>
+                <li class="menu-divider"></li>
+                <li><a href="#" data-action="view-service-report"><i class="fas fa-chart-bar"></i> Relatório de Serviços</a></li>
+                <li><a href="#" data-action="download-app"><i class="fas fa-mobile-alt"></i> Baixar App</a></li>
+                <li><a href="#" data-action="configure-logo"><i class="fas fa-image"></i> Adicionar/Remover Logo</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                    <h2 id="month-year"></h2>
+                    <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-weekdays">
+                    <div>Dom</div>
+                    <div>Seg</div>
+                    <div>Ter</div>
+                    <div>Qua</div>
+                    <div>Qui</div>
+                    <div>Sex</div>
+                    <div>Sáb</div>
+                </div>
+                <div id="calendar-days" class="calendar-days"></div>
+            </div>
+
+            <div id="schedule-view" class="schedule-view">
+                <h3 id="schedule-date">Selecione uma data para ver os horários</h3>
+                <div id="time-slots" class="time-slots"></div>
+                <div id="appointments-list-container">
+                    <h4>Agendamentos do dia:</h4>
+                    <ul id="appointments-list">
+                        <!-- Appointments will be listed here -->
+                    </ul>
+                </div>
+            </div>
+
+            <div id="list-view" class="list-view" style="display: none;">
+                <h3 id="list-view-title"></h3>
+                <div id="list-view-content"></div>
+                <button id="close-list-view-btn">Fechar</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Agendar Horário</h2>
+            <form id="booking-form">
+                <input type="hidden" id="booking-date">
+                <input type="hidden" id="booking-time">
+                <input type="hidden" id="booking-appointment-id">
+                <div class="form-group">
+                    <label for="client-select">Cliente:</label>
+                    <select id="client-select" required>
+                        <option value="">Selecione um cliente</option>
+                    </select>
+                </div>
+                 <div class="form-group">
+                    <label for="service-select">Serviço:</label>
+                    <select id="service-select" required></select>
+                </div>
+                <button type="submit">Agendar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Client Modal -->
+    <div id="client-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="client-modal-title">Criar Cliente</h2>
+            <form id="client-form">
+                <input type="hidden" id="client-id">
+                <div class="form-group">
+                    <label for="new-client-name">Nome:</label>
+                    <input type="text" id="new-client-name" required>
+                </div>
+                 <div class="form-group">
+                    <label for="new-client-surname">Sobrenome:</label>
+                    <input type="text" id="new-client-surname" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-client-whatsapp">WhatsApp <i class="fab fa-whatsapp whatsapp-icon"></i>:</label>
+                    <input type="tel" id="new-client-whatsapp" placeholder="(XX) XXXXX-XXXX">
+                </div>
+                <button type="submit">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="service-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="service-modal-title">Criar Serviço</h2>
+            <form id="service-form">
+                <input type="hidden" id="service-id">
+                <div class="form-group">
+                    <label for="service-name">Nome do Serviço:</label>
+                    <input type="text" id="service-name" required>
+                </div>
+                 <div class="form-group">
+                    <label for="service-price">Preço (R$):</label>
+                    <input type="number" id="service-price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="service-duration">Duração (minutos):</label>
+                    <input type="number" id="service-duration" min="15" step="15" required>
+                </div>
+                <button type="submit">Salvar</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Package Modal -->
+    <div id="package-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="package-modal-title">Criar Pacote</h2>
+            <form id="package-form">
+                <input type="hidden" id="package-id">
+                <div class="form-group">
+                    <label for="package-name">Nome do Pacote:</label>
+                    <input type="text" id="package-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Serviços Inclusos:</label>
+                    <div id="package-services-list" class="checkbox-list">
+                        <!-- Service checkboxes will be populated here -->
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="package-price">Preço do Pacote (R$):</label>
+                    <input type="number" id="package-price" min="0" step="0.01" required>
+                </div>
+                <button type="submit">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Promotion Modal -->
+    <div id="promotion-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="promotion-modal-title">Criar Promoção</h2>
+            <form id="promotion-form">
+                <input type="hidden" id="promotion-id">
+                <div class="form-group">
+                    <label for="promotion-name">Nome da Promoção:</label>
+                    <input type="text" id="promotion-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="promotion-discount">Desconto (%):</label>
+                    <input type="number" id="promotion-discount" min="1" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Aplicar a Serviços/Pacotes:</label>
+                    <div id="promotion-items-list" class="checkbox-list">
+                        <!-- Service and Package checkboxes will be populated here -->
+                    </div>
+                </div>
+                <button type="submit">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logo Modal (New) -->
+    <div id="logo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Configurar Logo do App</h2>
+            <form id="logo-form">
+                <div class="form-group">
+                    <label for="logo-file-input">Selecione uma imagem:</label>
+                    <input type="file" id="logo-file-input" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Pré-visualização:</label>
+                    <img id="logo-preview" class="app-logo" src="" alt="Pré-visualização da Logo" style="display: none; max-width: 100px; height: 100px; margin-top: 10px; border: 1px dashed #ccc; object-fit: cover;">
+                </div>
+                <button type="submit" id="save-logo-btn">Salvar Logo</button>
+                <button type="button" id="remove-logo-btn" class="secondary-button">Remover Logo</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
